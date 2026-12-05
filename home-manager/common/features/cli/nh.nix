@@ -5,7 +5,11 @@
 }: {
   programs.nh = {
     enable = true;
-    package = pkgs.unstable.nh;
+    # NixOS: stable, matching the host's systemd (see hosts/common/nixos/default.nix).
+    package =
+      if pkgs.stdenv.isLinux
+      then pkgs.nh
+      else pkgs.unstable.nh;
     # Set flake path based on platform and user
     flake =
       if pkgs.stdenv.isLinux

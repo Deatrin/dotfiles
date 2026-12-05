@@ -87,9 +87,11 @@
   # System-wide GC via `nh clean all` (system generations + every user's
   # profiles). home-manager's programs.nh.clean only runs `nh clean user`, so
   # it can't replace this. NH_FLAKE stays set per-user by home-manager.
+  # Stable nh on purpose: its activation step calls the host's systemd-run, and
+  # unstable nh 4.5.x passes `--output=cat`, which 26.05's systemd 260 rejects.
   programs.nh = {
     enable = true;
-    package = pkgs.unstable.nh;
+    package = pkgs.nh;
     clean = {
       enable = true;
       dates = "weekly";
